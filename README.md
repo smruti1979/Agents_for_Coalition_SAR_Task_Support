@@ -189,7 +189,7 @@ Design choices worth calling out in an interview:
   operators need to trust and audit agent recommendations, not just
   receive an answer.
 
-## How this differs from the 2004 system (be upfront about this)
+## How this differs from the 2004 system
 
 This is a **POC that demonstrates the architectural pattern**, not a
 reimplementation of CoSAR-TS's actual infrastructure:
@@ -204,7 +204,7 @@ reimplementation of CoSAR-TS's actual infrastructure:
   paper's I-N-C-A representation, but plan construction here is a fixed
   pipeline, not general-purpose HTN/mixed-initiative planning.
 
-## Natural next steps (good talking points for "how would you extend this")
+## Natural next steps
 
 - Swap the in-process `MessageBus` for real agent processes talking over
   HTTP/gRPC or a message broker (Redis/RabbitMQ/Kafka), closer to CoABS.
