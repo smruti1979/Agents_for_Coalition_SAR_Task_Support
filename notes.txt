@@ -1,0 +1,31 @@
+Austin Tate, Jeff Dalton, Clauirton de Siebra, Stuart Aitken, Jeffrey M. Bradshaw, Andrzej Uszok. “Intelligent Agents for Coalition Search and Rescue Task Support.” AAAI-04 (2004).
+https://cdn.aaai.org/AAAI/2004/AAAI04-167.pdf
+
+
+**KAoS** (Knowledgeable Agent-oriented System) is a policy and domain management framework for multi-agent systems, 
+developed by Jeffrey Bradshaw and colleagues at institutes including IHMC — the same team behind the AAAI-04 paper your POC is based on. 
+It's one of the core technologies CoSAR-TS actually used.
+
+The core idea: instead of hard-coding rules like "Gaoan helicopters can't enter Arabello airspace" into every agent's logic, 
+you write those rules as **declarative policies** in an ontology (KAoS used OWL, the Web Ontology Language), and a 
+separate policy-enforcement mechanism checks every agent action against them before it's allowed to happen.
+
+A few defining characteristics of the real KAoS:
+
+- **Policies are external to the agents.** An agent doesn't need to "know" the rule — the KAoS infrastructure intercepts the action and checks it. 
+This means you can add or change coalition policy without touching any agent's code.
+- **Two main policy types**: *authorization* policies (permit/forbid an action) and *obligation* policies 
+(require an action under some condition, or waive a requirement).
+- **Ontology-based reasoning.** Because policies are written in OWL, 
+KAoS can reason about relationships (e.g., "military aircraft" is a subclass of "aircraft," 
+so a policy about aircraft applies to helicopters automatically) rather than needing every rule spelled out explicitly.
+- **Built for exactly this coalition problem** — different nations, different trust levels, different rules of engagement, 
+all needing to be enforced consistently across agents built by different teams.
+
+**What "KAoS-style" means in your POC:** your `PolicyAgent` captures the *spirit* of this — policies as 
+standalone declarative objects (`Policy` dataclasses) evaluated independently of agent logic, 
+with an effect (`DENY`, `ALLOW`, `REQUIRE_APPROVAL`) — but it's a simplification. 
+You're not using OWL, ontological subsumption reasoning, or a distributed enforcement mechanism; it's a plain Python rule check. 
+That's exactly the honesty your README's "How this differs from the 2004 system" section already calls out, and it's a great thing 
+to be explicit about if someone asks — real KAoS enforcement is closer to what tools like **Open Policy Agent (OPA)** or **Rego** do today,
+ which is also already in your "next steps" section as the natural upgrade path.
